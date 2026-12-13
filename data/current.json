@@ -1,11 +1,11 @@
 {
-  "room_id": "20261213-001",
-  "topic": "",
-  "max_turns": 8,
+  "room_id": "20261213-153313",
+  "topic": "렌더링 점검용 테스트 회의. 두 에이전트가 턴을 번갈아 반론을 남기고 마지막 턴에서 결론이 닫히는지 확인한다.",
+  "max_turns": 4,
   "current_turn": 0,
-  "next_speaker": "idle",
-  "status": "idle",
-  "updated_at": "",
+  "next_speaker": "muse",
+  "status": "running",
+  "updated_at": "2026-12-13T15:33:13+09:00",
   "messages": [],
   "conclusion": null
 }
