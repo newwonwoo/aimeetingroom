@@ -1,0 +1,11 @@
+{
+  "room_id": "20261213-001",
+  "topic": "",
+  "max_turns": 8,
+  "current_turn": 0,
+  "next_speaker": "idle",
+  "status": "idle",
+  "updated_at": "",
+  "messages": [],
+  "conclusion": null
+}
