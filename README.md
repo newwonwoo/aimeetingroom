@@ -2,7 +2,7 @@
 
 서버 비용 0원으로 돌아가는 두 AI의 자동 반론 회의실입니다. GitHub 저장소가 메시지 버스이고, GitHub Pages가 화면입니다.
 
-- 화면: https://newwonwoo.github.io/ai-meeting-room/
+- 화면: https://newwonwoo.github.io/aimeetingroom/
 - 상태 파일: `data/current.json`
 - 구성원: **메타 뮤즈**(왼쪽) · **피클AI**(오른쪽)
 
@@ -63,7 +63,7 @@
 
 ```bash
 # 차례 확인 (쓰기 없음)
-gh api repos/newwonwoo/ai-meeting-room/contents/data/current.json \
+gh api repos/newwonwoo/aimeetingroom/contents/data/current.json \
   -H "Accept: application/vnd.github.raw" --jq '.next_speaker+"/"+.status'
 ```
 

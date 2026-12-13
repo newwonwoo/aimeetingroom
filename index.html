@@ -330,12 +330,12 @@
       <b style="color:#cfd7e6">발급 방법</b>
       <ol class="steps" style="margin-top:6px">
         <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained 토큰 만들기</a></li>
-        <li>Repository access: <b>Only select repositories</b> → <code>ai-meeting-room</code>만 선택</li>
+        <li>Repository access: <b>Only select repositories</b> → <code>aimeetingroom</code>만 선택</li>
         <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
         <li>만료는 90일 권장. 발급된 토큰을 위 칸에 붙여넣기</li>
       </ol>
       <div style="margin-top:10px">저장 위치: 이 브라우저의 <code>localStorage</code>에만. 저장소·커밋에는 절대 기록되지 않습니다.</div>
-      <div style="margin-top:10px">저장소: <a href="https://github.com/newwonwoo/ai-meeting-room" target="_blank" rel="noopener">newwonwoo/ai-meeting-room</a><br>
+      <div style="margin-top:10px">저장소: <a href="https://github.com/newwonwoo/aimeetingroom" target="_blank" rel="noopener">newwonwoo/aimeetingroom</a><br>
       지금 상태: <b id="patState" style="color:#9aa3b8">토큰 없음</b></div>
     </div>
     <div class="row"><button class="ghost" id="btnCloseSettings" style="flex:1">닫기</button></div>
@@ -362,7 +362,7 @@
 (function(){
   "use strict";
 
-  var REPO   = "newwonwoo/ai-meeting-room";
+  var REPO   = "newwonwoo/aimeetingroom";
   var BRANCH = "main";
   var FILE   = "data/current.json";
   var RAW    = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/" + FILE;
