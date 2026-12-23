@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2차 공공기관 지방이전 매칭표</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --text: #141820;
+    --muted: #5a6474;
+    --line: #e2e6ec;
+    --accent: #1d4ed8;
+    --accent-soft: #e8efff;
+    --accent-text: #1e40af;
+    --star: #d97706;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --surface: #161b22;
+      --surface-2: #212834;
+      --text: #f0f3f8;
+      --muted: #98a2b3;
+      --line: #2b3442;
+      --accent: #60a5fa;
+      --accent-soft: #1a2c47;
+      --accent-text: #93c5fd;
+      --star: #f59e0b;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+  header {
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    padding: 10px 0 10px;
+    margin: 0 0 8px;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+  }
+  input[type="search"] {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  input[type="search"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .fav-toggle {
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fav-toggle.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip .n {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .chip.active .n {
+    color: rgba(255,255,255,0.85);
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 2px 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    min-height: 58px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    color: inherit;
+    font: inherit;
+  }
+  .item:active { transform: scale(0.99); }
+  .item.starred {
+    border-color: var(--star);
+  }
+  .left {
+    min-width: 0;
+    flex: 1;
+  }
+  .org {
+    font-size: 15px;
+    font-weight: 650;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .cat {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .region-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  .pin {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .item.starred .pin {
+    background: var(--star);
+    color: #fff;
+  }
+  .empty {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer a {
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>제2차 공공기관 지방이전 매칭표</h1>
+    <p class="sub">2026-12-23 국토교통부 발표 기준 (13개 시도, 원문 표 176개 / 보도 합계 174개 기관). 항목을 눌러 즐겨찾기할 수 있습니다.</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <div class="search-box">
+        <input id="q" type="search" placeholder="기관명, 분야, 지역 검색 (예: KIAT, 한은, 대구)" autocomplete="off">
+      </div>
+      <button id="favBtn" class="fav-toggle" type="button">저장 <span id="favCount">0</span></button>
+    </div>
+    <div id="chips" class="chips"></div>
+  </div>
+
+  <div class="meta-bar">
+    <span id="summary"></span>
+    <span id="scheduleNote">2027년 상반기 계획, 하반기 순차 이전</span>
+  </div>
+
+  <div id="list" class="grid"></div>
+
+  <footer>
+    출처: <a href="https://www.yna.co.kr/view/AKR20261223062100001">연합뉴스 지역별 기관 배치 원문</a> (자료: 국토교통부 제2차 공공기관 지방이전 계획 발표)
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  ["세종","금융정책","한국은행","한은 BOK"],
+  ["세종","금융정책","예금보험공사","예보 KDIC"],
+  ["세종","금융정책","서민금융진흥원","서금원"],
+  ["세종","금융정책","신용회복위원회","신복위"],
+  ["세종","금융정책","예울에프엠씨",""],
+  ["세종","국제/남북교류","북한이탈주민지원재단","하나재단"],
+  ["세종","국제/남북교류","남북교류협력지원협회",""],
+  ["세종","국제/남북교류","세종학당재단",""],
+  ["세종","국제/남북교류","겨레말큰사전남북공동편찬사업회",""],
+  ["세종","행정지원/연구","한국행정연구원",""],
+  ["세종","행정지원/연구","한국형사법무정책연구원",""],
+  ["세종","행정지원/연구","한국여성정책연구원",""],
+  ["세종","행정지원/연구","중소벤처기업연구원",""],
+  ["세종","행정지원/연구","정부법무공단",""],
+  ["세종","행정지원/연구","한국공정거래조정원",""],
+  ["세종","행정지원/연구","무역안보관리원",""],
+  ["세종","행정지원/연구","한국양성평등교육진흥원",""],
+  ["세종","행정지원/연구","한국재정정보원",""],
+  ["세종","행정지원/연구","한국대학교육협의회","대교협"],
+  ["세종","행정지원/연구","한국전문대학교육협의회","전문대교협"],
+  ["세종","행정지원/연구","통일연구원",""],
+  ["세종","방송/언론","방송미디어통신심의위원회","방심위"],
+  ["세종","방송/언론","언론중재위원회",""],
+  ["세종","방송/언론","시청자미디어재단",""],
+  ["세종","방송/언론","코바코파트너스",""],
+  ["세종","방송/언론","한국방송광고진흥공사","코바코"],
+  ["세종","방송/언론","한국언론진흥재단",""],
+
+  ["대전","과학기술/R&D","국가녹색기술연구소",""],
+  ["대전","과학기술/R&D","국방신속획득기술연구원",""],
+  ["대전","과학기술/R&D","국토교통과학기술진흥원","KAIA"],
+  ["대전","과학기술/R&D","차세대수치예보모델개발사업단",""],
+  ["대전","과학기술/R&D","한국건설기술연구원","건설연 KICT"],
+  ["대전","과학기술/R&D","한국과학기술연구원","KIST"],
+  ["대전","과학기술/R&D","한국과학창의재단",""],
+  ["대전","과학기술/R&D","한국여성과학기술인육성재단","WISET"],
+  ["대전","창업/지식재산","과학기술사업화진흥원","COMPA"],
+  ["대전","창업/지식재산","한국발명진흥회","KIPA"],
+  ["대전","창업/지식재산","한국지식재산보호원",""],
+  ["대전","창업/지식재산","한국지식재산연구원",""],
+  ["대전","창업/지식재산","한국벤처투자",""],
+  ["대전","철도운영","코레일유통",""],
+  ["대전","철도운영","코레일네트웍스",""],
+  ["대전","행정지원","국가유산진흥원",""],
+  ["대전","행정지원","국외소재문화유산재단",""],
+  ["대전","행정지원","한국원산지정보원",""],
+  ["대전","행정지원","한국통계진흥원",""],
+
+  ["강원","보건/생명","건강보험분쟁조정위원회 사무국",""],
+  ["강원","보건/생명","국가생명윤리정책원",""],
+  ["강원","보건/생명","국립장기조직혈액관리원",""],
+  ["강원","보건/생명","한국건강증진개발원",""],
+  ["강원","보건/생명","한국공공조직은행",""],
+  ["강원","보건/생명","한국국제보건의료재단","KOFIH"],
+  ["강원","보건/생명","한국도박문제예방치유원",""],
+  ["강원","보건/생명","한국마약퇴치운동본부",""],
+  ["강원","보건/생명","한국보건의료연구원","NECA"],
+  ["강원","보건/생명","한국보건의료정보원","KHIS"],
+  ["강원","보건/생명","한국생명존중희망재단",""],
+  ["강원","보건/생명","한국의료기기안전정보원",""],
+  ["강원","보건/생명","한국의료분쟁조정중재원",""],
+  ["강원","보건/생명","한국장기조직기증원",""],
+  ["강원","모금","사회복지공동모금회","사랑의열매"],
+  ["강원","모금","전국재해구호협회","희망브리지"],
+  ["강원","지방행정","지방공기업평가원",""],
+  ["강원","지방행정","한국지방세연구원",""],
+
+  ["충북","인프라","한국공항공사(청주)","KAC"],
+  ["충북","인프라","KAC공항서비스(청주)",""],
+  ["충북","인프라","한국공항보안(청주)",""],
+  ["충북","인프라","한국철도기술연구원(청주)","철도연 KRRI"],
+  ["충북","체육","서울올림픽기념국민체육진흥공단","KSPO"],
+  ["충북","체육","대한체육회",""],
+  ["충북","체육","스포츠윤리센터",""],
+  ["충북","체육","한국스포츠레저",""],
+  ["충북","안전","식품안전정보원(청주)",""],
+  ["충북","안전","한국교육시설안전원(청주)",""],
+  ["충북","안전","한국소방산업기술원(청주)","KFI"],
+  ["충북","안전","한국의약품안전관리원(청주)",""],
+  ["충북","안전","한국제품안전관리원",""],
+  ["충북","교육/정보통신","소프트웨어정책연구소","SPRI"],
+  ["충북","교육/정보통신","국가평생교육진흥원",""],
+  ["충북","교육/정보통신","학교안전공제중앙회",""],
+
+  ["전남 광주","전력산업","한국에너지기술평가원","에기평 KETEP"],
+  ["전남 광주","전력산업","한국지역난방공사","한난"],
+  ["전남 광주","전력산업","한국지역난방기술",""],
+  ["전남 광주","전력산업","지역난방안전",""],
+  ["전남 광주","전력산업","지역난방플러스",""],
+  ["전남 광주","문화예술/한국학","동북아역사재단",""],
+  ["전남 광주","문화예술/한국학","민주화운동기념사업회",""],
+  ["전남 광주","문화예술/한국학","한국공예디자인문화진흥원","KCDF"],
+  ["전남 광주","문화예술/한국학","예술경영지원센터",""],
+  ["전남 광주","문화예술/한국학","한국고전번역원",""],
+  ["전남 광주","문화예술/한국학","한국문화예술교육진흥원",""],
+  ["전남 광주","문화예술/한국학","한국문화정보원",""],
+  ["전남 광주","문화예술/한국학","한국예술인복지재단",""],
+  ["전남 광주","문화예술/한국학","한국학중앙연구원","한중연"],
+  ["전남 광주","문화예술/한국학","한식진흥원",""],
+  ["전남 광주","수산","수산업협동조합중앙회","수협중앙회"],
+
+  ["전북","농생명","농업협동조합중앙회","농협중앙회"],
+  ["전북","농생명","농업정책보험금융원","농금원"],
+  ["전북","자산운용","한국교직원공제회",""],
+  ["전북","자산운용","경찰공제회",""],
+  ["전북","자산운용","대한소방공제회",""],
+  ["전북","자산운용","교정공제회",""],
+  ["전북","자산운용","건설근로자공제회",""],
+  ["전북","자산운용","군인공제회",""],
+  ["전북","자산운용","한국지방재정공제회",""],
+  ["전북","자산운용","대한지방행정공제회",""],
+  ["전북","자산운용","과학기술인공제회",""],
+  ["전북","자산운용","한국투자공사","KIC"],
+  ["전북","공간정보","공간정보품질관리원",""],
+  ["전북","공간정보","공간정보산업진흥원",""],
+  ["전북","출판","한국문학번역원",""],
+
+  ["부산","해양","한국어촌어항공단",""],
+  ["부산","해양","한국해운조합",""],
+  ["부산","해양","한국해양조사협회",""],
+  ["부산","해양","해양환경공단","KOEM"],
+  ["부산","해양","해양수산과학기술진흥원","KIMST"],
+  ["부산","해양","한국해양교통안전공단","KOMSA"],
+  ["부산","해양","한국항로표지기술원",""],
+  ["부산","무역/해외협력","대한무역투자진흥공사","코트라 KOTRA"],
+  ["부산","무역/해외협력","한국국제협력단","코이카 KOICA"],
+  ["부산","무역/해외협력","한국해외인프라도시개발지원공사","KIND"],
+  ["부산","금융","서울보증보험","SGI"],
+  ["부산","영화/관광레저","한국영상자료원",""],
+  ["부산","영화/관광레저","그랜드코리아레저","GKL"],
+  ["부산","영화/관광레저","GKLWITH",""],
+
+  ["충남","환경","한국환경산업기술원","KEITI"],
+  ["충남","환경","한국환경보전원",""],
+  ["충남","가족친화","국가아동권리보장원",""],
+  ["충남","가족친화","양육비이행관리원",""],
+  ["충남","가족친화","육아정책연구소",""],
+  ["충남","가족친화","한국건강가정진흥원",""],
+  ["충남","가족친화","한국여성인권진흥원",""],
+  ["충남","가족친화","한국영유아보육교육진흥원",""],
+  ["충남","가족친화","한국청소년활동진흥원",""],
+  ["충남","국방","국방전직교육원(천안)",""],
+  ["충남","국방","한국국방연구원(계룡)","KIDA"],
+  ["충남","인력양성","직업능력심사평가원(천안)",""],
+
+  ["경북","도로교통","자동차손해배상진흥원",""],
+  ["경북","도로교통","한국도로공사서비스",""],
+  ["경북","도로교통","항공안전기술원","KIAST"],
+  ["경북","우편/물류","우체국금융개발원",""],
+  ["경북","우편/물류","우체국물류지원단",""],
+  ["경북","우편/물류","우체국시설관리단",""],
+  ["경북","우편/물류","한국우편사업진흥원",""],
+  ["경북","임업","산림조합중앙회",""],
+  ["경북","임업","산림교육원",""],
+  ["경북","말산업 등","한국마사회(영천)",""],
+  ["경북","말산업 등","한국마사회시설관리(영천)",""],
+  ["경북","말산업 등","한국원자력안전재단",""],
+
+  ["울산","근로복지","노사발전재단",""],
+  ["울산","근로복지","학교법인한국폴리텍",""],
+  ["울산","근로복지","한국고용노동교육원",""],
+  ["울산","근로복지","한국사회적기업진흥원",""],
+  ["울산","사회복지","중앙사회서비스원",""],
+  ["울산","사회복지","한국노인인력개발원",""],
+  ["울산","사회복지","한국사회보장정보원",""],
+  ["울산","사회복지","한국사회복지협의회",""],
+  ["울산","사회복지","한국자활복지개발원",""],
+  ["울산","자원관리","한국석유관리원",""],
+  ["울산","자원관리","한국에너지재단",""],
+  ["울산","자원관리","한국에너지정보문화재단",""],
+
+  ["대구","산업진흥","새마을금고중앙회",""],
+  ["대구","산업진흥","한국데이터산업진흥원","KDATA"],
+  ["대구","산업진흥","한국디자인진흥원","KIDP"],
+  ["대구","산업진흥","한국산업기술진흥원","KIAT"],
+  ["대구","의료시험/인증","의료기관평가인증원",""],
+  ["대구","의료시험/인증","한국보건의료인국가시험원","국시원"],
+  ["대구","물산업","한국상하수도협회",""],
+  ["대구","물산업","한국수자원조사기술원",""],
+
+  ["경남","중소기업진흥","한국중소벤처기업유통원","한유원"],
+  ["경남","중소기업진흥","공영홈쇼핑",""],
+  ["경남","중소기업진흥","대중소기업농어업협력재단",""],
+  ["경남","주거/건설안전","엘에이치주거복지정보","LH주거복지정보"],
+  ["경남","주거/건설안전","대한건설기계안전관리원",""],
+  ["경남","저작권 보호","한국저작권보호원",""],
+
+  ["제주","관광","한국문화관광연구원",""]
+];
+
+const REGIONS = ["전체","세종","대전","강원","충북","전남 광주","전북","부산","충남","경북","울산","대구","경남","제주"];
+let currentRegion = sessionStorage.getItem("region") || "전체";
+let onlyFav = sessionStorage.getItem("onlyFav") === "1";
+
+const qEl = document.getElementById("q");
+const chipsEl = document.getElementById("chips");
+const listEl = document.getElementById("list");
+const summaryEl = document.getElementById("summary");
+const favBtn = document.getElementById("favBtn");
+const favCountEl = document.getElementById("favCount");
+
+const regionCounts = { "전체": DATA.length };
+for (const [r] of DATA) regionCounts[r] = (regionCounts[r] || 0) + 1;
+
+function favKey(name) { return "fav:" + name; }
+function isFav(name) { return localStorage.getItem(favKey(name)) === "1"; }
+function countFavs() { return DATA.reduce((acc, row) => acc + (isFav(row[2]) ? 1 : 0), 0); }
+
+function renderChips() {
+  chipsEl.innerHTML = "";
+  for (const r of REGIONS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (currentRegion === r ? " active" : "");
+    btn.innerHTML = `<span>${r}</span><span class="n">${regionCounts[r] || 0}</span>`;
+    btn.addEventListener("click", () => {
+      currentRegion = r;
+      sessionStorage.setItem("region", r);
+      renderChips();
+      renderList();
+    });
+    chipsEl.appendChild(btn);
+  }
+}
+
+function renderList() {
+  const raw = qEl.value.trim().toLowerCase();
+  const terms = raw ? raw.split(/\s+/) : [];
+  const filtered = DATA.filter(([region, cat, org, alias]) => {
+    if (currentRegion !== "전체" && region !== currentRegion) return false;
+    if (onlyFav && !isFav(org)) return false;
+    if (terms.length) {
+      const hay = (region + " " + cat + " " + org + " " + alias).toLowerCase();
+      return terms.every(t => hay.includes(t));
+    }
+    return true;
+  });
+
+  favCountEl.textContent = String(countFavs());
+  favBtn.classList.toggle("active", onlyFav);
+  summaryEl.textContent = `표시 ${filtered.length}개 / 전체 ${DATA.length}개`;
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="empty">조건에 맞는 기관이 없습니다.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = "";
+  for (const [region, cat, org, alias] of filtered) {
+    const starred = isFav(org);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "item" + (starred ? " starred" : "");
+    btn.innerHTML = `
+      <div class="left">
+        <div class="org">${org}${alias && alias.includes("KIAT") ? " (KIAT)" : ""}</div>
+        <div class="cat">${cat}</div>
+      </div>
+      <div class="right">
+        <span class="region-badge">${region}</span>
+        <span class="pin">${starred ? "저장됨" : "저장"}</span>
+      </div>`;
+    btn.addEventListener("click", () => {
+      const next = !isFav(org);
+      if (next) localStorage.setItem(favKey(org), "1");
+      else localStorage.removeItem(favKey(org));
+      renderList();
+    });
+    listEl.appendChild(btn);
+  }
+}
+
+favBtn.addEventListener("click", () => {
+  onlyFav = !onlyFav;
+  sessionStorage.setItem("onlyFav", onlyFav ? "1" : "0");
+  renderList();
+});
+qEl.addEventListener("input", renderList);
+
+renderChips();
+renderList();
+</script>
+</body>
+</html>
